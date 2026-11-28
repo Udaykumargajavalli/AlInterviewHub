@@ -1,6 +1,6 @@
 # AlInterviewHub – AI Interview Field Guide
 
-A free, responsive interview-preparation website covering **24 topics and 5,460 questions**, with answers for roughly half of them. Built with plain HTML, CSS, and vanilla JavaScript: no backend, no build step, no sign-up.
+A free, responsive interview-preparation website covering **27 topics and 10,313 questions**, with answers for roughly half of them. Built with plain HTML, CSS, and vanilla JavaScript: no backend, no build step, no sign-up.
 
 🌐 **Live site:** https://udaykumargajavalli.github.io/AlInterviewHub/
 
@@ -11,7 +11,7 @@ A free, responsive interview-preparation website covering **24 topics and 5,460 
 | **AI & LLMs** | Generative AI · LLM Fundamentals · Prompt Engineering · RAG · Agentic AI · AI Fine Tuning · AI Inference |
 | **AI in production** | LLMOPS & Production · Evals & Guardrails · AI Security · AI Infrastructure · AI System Design · AI Case Studies · AI Forward Deployed Engineer |
 | **ML & data** | Machine Learning · Deep Learning · NLP · Data Science · Statistics & Probability · Time Series Forecasting · SQL |
-| **Engineering & career** | Linux · Git · Behavioral & Teamwork |
+| **Engineering & career** | Linux · Git · Azure · CI/CD · Data Engineering · Behavioral & Teamwork |
 
 Each topic is a directly linkable page (for example `rag.html`). Questions are numbered in one list and may be grouped into subsections, which also appear in the left navigation.
 

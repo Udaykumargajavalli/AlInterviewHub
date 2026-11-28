@@ -18,7 +18,7 @@ const icon = (name, className = "") => `<svg class="icon ${className}" viewBox="
 const navEmojis = {
   "agentic-ai": "🤖", "rag": "📚", "llm-fundamentals": "🧠", "llmops-production": "⚙️", "evals-guardrails": "🛡️",
   "ai-system-design": "🏗️", "ai-forward-deployed-engineer": "🚀", "prompt-engineering": "✨", "linux": "🐧",
-  "ai-fine-tuning": "🎛️", "ai-security": "🔐", "ai-case-studies": "📊", "ai-inference": "⚡", "ai-infrastructure": "🖥️", "git": "🔀", "time-series-forecasting": "📈", "sql": "🗄️", "machine-learning": "🧮", "deep-learning": "🕸️", "nlp": "💬", "data-science": "🔬", "statistics-probability": "🎲", "generative-ai": "🎨", "behavioral-interview": "🤝"
+  "ai-fine-tuning": "🎛️", "ai-security": "🔐", "ai-case-studies": "📊", "ai-inference": "⚡", "ai-infrastructure": "🖥️", "git": "🔀", "time-series-forecasting": "📈", "sql": "🗄️", "machine-learning": "🧮", "deep-learning": "🕸️", "nlp": "💬", "data-science": "🔬", "statistics-probability": "🎲", "generative-ai": "💡", "behavioral-interview": "🤝", "data-engineering": "🏗️", "ci-cd": "🚀", "azure": "☁️"
 };
 const topicEmoji = (topic) => `<span class="topic-emoji" aria-hidden="true">${navEmojis[topic.id] || ""}</span>`;
 const escapeHtml = (text) => text.replace(/[&<>"']/g, (character) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[character]);
@@ -120,6 +120,7 @@ const renderMath = (tex, display) => {
 const formatInline = (text, italics = false) => {
   const html = escapeHtml(text)
     .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
   return italics ? html.replace(/(^|[^*])\*([^*\s](?:[^*]*[^*\s])?)\*(?!\*)/g, "$1<em>$2</em>") : html;
 };
@@ -196,8 +197,8 @@ function renderMarkdown(source, options = {}) {
 }
 
 function questionItem(item, index) {
-  const answerHtml = currentTopic.answerFormat === "markdown" ? `<div class="md-answer">${renderMarkdown(item.answer)}</div>` : `<p>${escapeHtml(item.answer)}</p>`;
-  return `<li class="question-item"><details><summary><span class="question-number">${String(index + 1).padStart(2, "0")}</span><span class="question-title">${escapeHtml(item.question)}</span><span class="answer-toggle"><span class="show-label">Show answer</span><span class="hide-label">Hide answer</span><span class="toggle-symbol" aria-hidden="true">+</span></span></summary><div class="answer">${item.answer ? `<div class="answer-box"><h4 class="answer-label">${escapeHtml(currentTopic.answerHeading || "Answer")}</h4>${answerHtml}</div>` : ""}</div></details></li>`;
+  const answerHtml = (item.answerFormat || currentTopic.answerFormat) === "markdown" ? `<div class="md-answer">${renderMarkdown(item.answer)}</div>` : `<p>${escapeHtml(item.answer)}</p>`;
+  return `<li class="question-item"><details><summary><span class="question-number">${String(index + 1).padStart(2, "0")}</span><span class="question-title">${escapeHtml(item.question)}</span><span class="answer-toggle"><span class="show-label">Show answer</span><span class="hide-label">Hide answer</span><span class="toggle-symbol" aria-hidden="true">+</span></span></summary><div class="answer">${item.answer ? `<div class="answer-box"><h4 class="answer-label">${escapeHtml(item.answerHeading || currentTopic.answerHeading || "Answer")}</h4>${answerHtml}</div>` : ""}</div></details></li>`;
 }
 
 function conceptCard(concept, index) {

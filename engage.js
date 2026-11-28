@@ -199,7 +199,7 @@
   const shuffled = (array) => sample(array, array.length);
   const answerHtml = (record) => {
     if (!record.q.answer) return `<p class="pm-empty">There is no written answer for this one yet. Answer it out loud, then mark it learned when you feel confident.</p>`;
-    return record.topic.answerFormat === "markdown"
+    return (record.q.answerFormat || record.topic.answerFormat) === "markdown"
       ? `<div class="md-answer">${renderMarkdown(record.q.answer)}</div>`
       : `<p class="pm-plain">${escapeHtml(record.q.answer)}</p>`;
   };
