@@ -238,6 +238,8 @@ details[open] .toggle-symbol { transform: rotate(45deg); }
 .md-answer tr:last-child td { border-bottom: 0; }
 .md-answer blockquote { margin: 0; padding: 8px 14px; border-left: 3px solid var(--primary); background: rgba(133, 97, 36, .06); border-radius: 0 8px 8px 0; }
 .md-answer hr { border: 0; border-top: 1px solid var(--line); margin: 16px 0; }
+.md-answer a { color: var(--primary); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.md-answer a:hover { text-decoration-thickness: 2px; }
 .md-answer .md-figure { margin: 0; text-align: center; }
 .md-answer .md-figure img { display: inline-block; max-width: 100%; height: auto; padding: 10px; background: #ffffff; border: 1px solid var(--line); border-radius: 8px; }
 .next-topic { border-top: 1px solid var(--line); padding-block: 28px 45px; display: flex; justify-content: space-between; align-items: center; gap: 24px; }
